@@ -1,7 +1,7 @@
 {
-  "name": "萌宠写话小屋",
-  "short_name": "写话小屋",
-  "description": "面向小学三年级的趣味写话练习小屋，萌宠陪伴写句子、拼故事。",
+  "name": "萌宠学习小屋",
+  "short_name": "萌宠小屋",
+  "description": "面向小学三年级的趣味写话与人教版 PEP 英语练习小屋，萌宠陪伴闯关成长。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

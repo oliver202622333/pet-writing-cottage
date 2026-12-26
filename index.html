@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#FFF9F2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="萌宠写话小屋" />
+  <meta name="apple-mobile-web-app-title" content="萌宠学习小屋" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <title>萌宠写话小屋 · 三年级趣味写话练习</title>
+  <title>萌宠学习小屋 · 三年级写话与英语</title>
   <style>
     /* ============================
        设计令牌（暖奶油绘本 × 软萌宠物屋）
@@ -388,6 +388,13 @@
       gap: 10px;
     }
 
+    .home-header,
+    .stage-dock,
+    .section-title,
+    .task-grid {
+      flex-shrink: 0;
+    }
+
     .pet-badge {
       display: flex;
       align-items: center;
@@ -510,6 +517,7 @@
       box-shadow: var(--shadow-card);
       overflow: hidden;
       height: 332px;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1838,12 +1846,574 @@
       .pet-stage-pet:hover .pet-rig-img { filter: drop-shadow(0 8px 14px rgba(100, 58, 38, 0.2)); }
     }
     
+
+    /* ============================
+       合体升级：人教版 PEP 三年级趣味英语模块
+       ============================ */
+    .task-card.english {
+      background: linear-gradient(135deg, #E8F4FF 0%, #F1ECFF 100%);
+      border-color: #C7E0FF;
+    }
+
+    .bottom-nav .tab-btn {
+      padding: 6px 4px;
+      font-size: 11.5px;
+    }
+
+    .segment-switch.tri {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .segment-switch.tri .seg-btn {
+      font-size: 13px;
+      padding: 9px 4px;
+    }
+
+    .en-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .en-voice-chip {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--sky-soft);
+      color: var(--sky-dark);
+      border: 1.5px solid #C5E2FF;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 100ms var(--ease-out);
+    }
+    .en-voice-chip:active { transform: scale(0.95); }
+
+    .en-unit-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 13px;
+      text-align: left;
+      box-shadow: var(--shadow-soft);
+      transition: transform 100ms var(--ease-out), border-color 140ms var(--ease-out);
+    }
+    .en-unit-card:active { transform: scale(0.985); }
+    .en-unit-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 10px rgba(61, 44, 46, 0.08);
+    }
+    .en-unit-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .en-unit-body h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .en-unit-body .en-unit-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .en-mini-prog {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .en-mini-track {
+      flex: 1;
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background: #F1E4D8;
+      overflow: hidden;
+    }
+    .en-mini-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #4DA6FF, #9B7BFF);
+      transition: width 360ms var(--ease-out);
+    }
+    .en-mini-txt {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    /* 英语玩法选择抽屉 2x2 */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      padding: 14px 10px;
+      border-radius: 20px;
+      border: 2px solid transparent;
+      box-shadow: var(--shadow-soft);
+      transition: transform 100ms var(--ease-out);
+    }
+    .mode-btn:active { transform: scale(0.95); }
+    .mode-btn .m-ico { font-size: 28px; }
+    .mode-btn strong { font-size: 14.5px; font-weight: 800; color: var(--text); }
+    .mode-btn span { font-size: 11.5px; color: var(--text-sub); line-height: 1.3; }
+    .mode-btn.listen { background: #FFF4DC; border-color: #FFE09A; }
+    .mode-btn.spell  { background: #FFEBF0; border-color: #FFC9D7; }
+    .mode-btn.chat   { background: #EFEAFF; border-color: #D7CBFF; }
+    .mode-btn.speak  { background: #E3F9EF; border-color: #BBEBD4; }
+    .mode-btn:disabled { opacity: 0.45; pointer-events: none; }
+
+    /* 单词图鉴贴纸网格 */
+    .dex-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin: 4px 2px 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .dex-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 9px 4px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 100ms var(--ease-out);
+    }
+    .dex-card:active { transform: scale(0.94); }
+    .dex-card .dx-emo { font-size: 24px; line-height: 1.2; }
+    .dex-card .dx-en { font-size: 11.5px; font-weight: 800; color: var(--text); word-break: break-all; }
+    .dex-card .dx-cn { font-size: 10.5px; color: var(--text-muted); }
+    .dex-card.locked {
+      background: #FAF3EB;
+      opacity: 0.62;
+      filter: grayscale(0.55);
+    }
+    .dex-card.mastered {
+      border-color: #B8E7D2;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1FCF7 100%);
+    }
+
+    /* 错词怪兽口袋 */
+    .monster-hero {
+      background: linear-gradient(135deg, #FFF0F4 0%, #F3EDFF 100%);
+      border: 2px solid #F2D7EB;
+      border-radius: 22px;
+      padding: 16px;
+      text-align: center;
+    }
+    .monster-hero .m-big { font-size: 42px; margin-bottom: 4px; }
+    .monster-list { display: flex; flex-direction: column; gap: 8px; }
+    .monster-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-soft);
+    }
+    .monster-item .mi-emo { font-size: 26px; }
+    .monster-item .mi-info { flex: 1; min-width: 0; }
+    .monster-item .mi-info strong { font-size: 15px; display: block; }
+    .monster-item .mi-info span { font-size: 12px; color: var(--text-sub); }
+    .monster-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      white-space: nowrap;
+    }
+
+    /* 日记本内英语成就小横条 */
+    .en-diary-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #EAF4FF 0%, #F3EEFF 100%);
+      border: 1.5px solid #CBE1FF;
+      border-radius: 18px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .en-diary-banner small {
+      color: var(--sky-dark);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* 英语玩法通用顶部进度与宠物气泡 */
+    .en-prog-bar {
+      height: 9px;
+      border-radius: var(--radius-pill);
+      background: #F1E3D5;
+      overflow: hidden;
+    }
+    .en-prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #4DA6FF, #3BC491);
+      transition: width 320ms var(--ease-out);
+    }
+
+    .en-pet-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-soft);
+    }
+    .en-pet-mini {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+    .en-pet-mini .pet-rig { width: 72px; height: 72px; }
+    .en-pet-mini .pet-ground-shadow { display: none; }
+    .en-pet-mini.happy { animation: jellyBounce 560ms var(--ease-out); }
+
+    .en-pet-say {
+      flex: 1;
+      min-width: 0;
+    }
+    .en-pet-say p {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .en-audio-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* 玩法 A：听音喂零食 2x2 */
+    .en-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .en-choice-card {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform 100ms var(--ease-out), border-color 140ms var(--ease-out), background 140ms var(--ease-out);
+    }
+    .en-choice-card:active { transform: scale(0.95); }
+    .en-choice-card .ec-emo { font-size: 44px; line-height: 1.1; }
+    .en-choice-card .ec-cn { font-size: 14px; font-weight: 800; color: var(--text); }
+    .en-choice-card .ec-en { font-size: 13px; font-weight: 800; color: var(--sky-dark); opacity: 0; transition: opacity 200ms var(--ease-out); }
+    .en-choice-card.reveal .ec-en { opacity: 1; }
+    .en-choice-card.correct {
+      border-color: var(--mint);
+      background: var(--mint-soft);
+    }
+    .en-choice-card.wrong {
+      border-color: #F28B9A;
+      background: #FFF0F2;
+      animation: shakeX 320ms var(--ease-out);
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* 玩法 B：魔法字母拼拼乐 */
+    .spell-stage {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+    .spell-emo { font-size: 52px; line-height: 1.15; margin-bottom: 4px; }
+    .spell-cn { font-size: 18px; font-weight: 900; color: var(--text); }
+    .spell-phonics {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--lavender-dark);
+      background: var(--lavender-soft);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+    .spell-slots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 14px 0 6px;
+    }
+    .spell-slot {
+      width: 38px;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed #C7D9EE;
+      background: #F4F9FF;
+      color: var(--sky-dark);
+      transition: transform 100ms var(--ease-out), border-color 140ms var(--ease-out);
+    }
+    .spell-slot.vowel {
+      border-color: #F4B9C6;
+      background: #FFF3F6;
+      color: var(--pink-dark);
+    }
+    .spell-slot.filled {
+      border-style: solid;
+      background: #FFFFFF;
+      box-shadow: 0 3px 0 rgba(122, 82, 58, 0.12);
+    }
+    .spell-slot.correct {
+      border-style: solid;
+      border-color: var(--mint);
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+    }
+    .spell-slot:active { transform: scale(0.92); }
+
+    .spell-legend {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .spell-bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 6px;
+    }
+    .letter-tile {
+      min-width: 44px;
+      height: 46px;
+      padding: 0 10px;
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 900;
+      background: var(--surface);
+      border: 2px solid #EED9C4;
+      box-shadow: 0 4px 0 #DFC4A8;
+      color: var(--text);
+      transition: transform 90ms var(--ease-out), opacity 140ms var(--ease-out);
+    }
+    .letter-tile.vowel {
+      background: #FFF1F5;
+      border-color: #F9C3D1;
+      box-shadow: 0 4px 0 #EBA3B6;
+      color: var(--pink-dark);
+    }
+    .letter-tile:active { transform: translateY(3px) scale(0.96); box-shadow: 0 1px 0 #DFC4A8; }
+    .letter-tile.used { opacity: 0.28; pointer-events: none; }
+
+    /* 玩法 C：萌宠小剧场对话 */
+    .chat-theater {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-msg {
+      max-width: 86%;
+      padding: 11px 14px;
+      border-radius: 20px;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      box-shadow: var(--shadow-soft);
+      animation: pageFadeIn 220ms var(--ease-out);
+    }
+    .chat-msg.pet {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1.5px solid #FFD4DF;
+      border-bottom-left-radius: 6px;
+    }
+    .chat-msg.me {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #E8F4FF, #EFEAFF);
+      border: 1.5px solid #CBE0FF;
+      border-bottom-right-radius: 6px;
+    }
+    .chat-msg .c-cn {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+    .chat-opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chat-opt-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .chat-opt-btn {
+      flex: 1;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 100ms var(--ease-out), border-color 140ms var(--ease-out);
+    }
+    .chat-opt-btn:active { transform: scale(0.98); }
+    .chat-opt-btn strong { display: block; font-size: 14.5px; color: var(--text); }
+    .chat-opt-btn span { display: block; font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+    .chat-opt-btn.correct { border-color: var(--mint); background: var(--mint-soft); }
+    .chat-opt-btn.wrong { border-color: #F28B9A; background: #FFF0F2; animation: shakeX 320ms var(--ease-out); }
+
+    /* 玩法 D：大声跟读秀 */
+    .speak-hero {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      padding: 20px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+    .speak-emo { font-size: 62px; line-height: 1.1; margin-bottom: 6px; }
+    .speak-word { font-size: 32px; font-weight: 900; color: var(--text); letter-spacing: 0.5px; }
+    .speak-ph {
+      display: inline-block;
+      margin: 6px 0 4px;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--lavender-soft);
+      color: var(--lavender-dark);
+    }
+    .speak-cn { font-size: 15px; font-weight: 800; color: var(--text-sub); }
+    .speak-ex {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+      background: #FFF8EE;
+      border: 1px dashed #EAD4BC;
+      border-radius: 14px;
+      padding: 8px 10px;
+    }
+
+    .wave-box {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 44px;
+      margin-top: 12px;
+    }
+    .wave-box.active { display: flex; }
+    .wave-bar {
+      width: 6px;
+      height: 14px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #FF7A90, #FFB830);
+      animation: wavePulse 0.72s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.12s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.24s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.36s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.48s; }
+    @keyframes wavePulse {
+      0%, 100% { height: 10px; }
+      50% { height: 36px; }
+    }
+    .speak-cheer {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: none;
+    }
+    .speak-cheer.show { display: block; animation: pageFadeIn 220ms var(--ease-out); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .en-unit-card:hover { border-color: var(--sky); }
+      .en-choice-card:hover { border-color: var(--pink); }
+      .dex-card:hover { border-color: var(--sky); }
+      .chat-opt-btn:hover { border-color: var(--lavender); }
+    }
+
   </style>
 </head>
 <body>
 
   <div class="desktop-hint">
-    <strong>萌宠写话小屋 · 手机端原型</strong>
+    <strong>萌宠学习小屋 · 写话 + PEP三年级英语</strong>
     当前为电脑居中预览模式。同一 Wi-Fi 下用手机打开，会自动铺满全屏并启用原生触控与安全区适配。
   </div>
 
@@ -1896,7 +2466,7 @@
 
         <!-- 今日写话任务 -->
         <div class="section-title">
-          <span>今日写话任务</span>
+          <span>今日魔法任务</span>
           <small>5 分钟拿星星 ⭐</small>
         </div>
 
@@ -1920,6 +2490,15 @@
             </div>
             <span class="task-arrow">›</span>
           </button>
+          <button class="task-card english" id="btnQuickEnglish" type="button">
+            <div class="task-icon">🔤</div>
+            <div class="task-info">
+              <h3>英语魔法岛 · PEP三年级</h3>
+              <p>听音喂零食、拼词乐、小剧场对话与大声跟读，三项均衡玩</p>
+              <span class="task-reward" style="color:var(--sky-dark);">🌸 +15～35 小花朵 · 3 分钟</span>
+            </div>
+            <span class="task-arrow" style="color:var(--sky-dark);">›</span>
+          </button>
         </div>
       </section>
 
@@ -1936,6 +2515,26 @@
         </div>
 
         <div class="level-list" id="levelList"></div>
+      </section>
+
+
+      <!-- ==================== Tab 3：英语魔法岛（人教版 PEP 三年级） ==================== -->
+      <section class="tab-page" id="pageEnglish">
+        <div class="en-top-bar">
+          <div>
+            <h2 style="font-size:20px;font-weight:900;">英语魔法岛</h2>
+            <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);margin-top:2px;">人教版 PEP 三年级 · 听/拼/说三项均衡</div>
+          </div>
+          <button class="en-voice-chip" id="btnToggleEnVoice" type="button">🔊 智能美音</button>
+        </div>
+
+        <div class="segment-switch tri">
+          <button class="seg-btn active" id="enSegUnits" type="button">主题闯关</button>
+          <button class="seg-btn" id="enSegDex" type="button">单词图鉴</button>
+          <button class="seg-btn" id="enSegMonster" type="button">错词怪兽</button>
+        </div>
+
+        <div id="enContentArea" class="level-list"></div>
       </section>
 
       <!-- ==================== Tab 3：日记本 ==================== -->
@@ -1960,15 +2559,21 @@
           </div>
         </div>
 
+
+        <div class="en-diary-banner">
+          <span>🔤 英语魔法成就：<strong id="diaryEnMastered">0</strong> 个已点亮单词</span>
+          <small id="diaryEnMonster">小怪兽 0 只</small>
+        </div>
+
         <div class="diary-list" id="diaryList"></div>
       </section>
     </div>
 
-    <!-- 底部 3 Tab 导航 -->
+    <!-- 底部 4 Tab 导航 -->
     <nav class="bottom-nav" aria-label="主导航">
       <button class="tab-btn active" data-tab="pageHome" type="button">
         <span class="tab-ico">
-          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+          <svg viewBox="0 0 28 28" width="23" height="23" fill="none">
             <path d="M5 13.5L14 5.5L23 13.5V22.5C23 23.6 22.1 24.5 21 24.5H7C5.9 24.5 5 23.6 5 22.5V13.5Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
             <path d="M11 24.5V17.5C11 16.4 11.9 15.5 13 15.5H15C16.1 15.5 17 16.4 17 17.5V24.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
@@ -1977,15 +2582,24 @@
       </button>
       <button class="tab-btn" data-tab="pageLevels" type="button">
         <span class="tab-ico">
-          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+          <svg viewBox="0 0 28 28" width="23" height="23" fill="none">
             <path d="M14 4L16.9 10.2L23.7 11L18.7 15.7L20 22.4L14 19.1L8 22.4L9.3 15.7L4.3 11L11.1 10.2L14 4Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
           </svg>
         </span>
-        <span>闯关</span>
+        <span>写话</span>
+      </button>
+      <button class="tab-btn" data-tab="pageEnglish" type="button">
+        <span class="tab-ico">
+          <svg viewBox="0 0 28 28" width="23" height="23" fill="none">
+            <circle cx="14" cy="14" r="10" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.2"/>
+            <text x="14" y="18" text-anchor="middle" font-size="11.5" font-weight="900" fill="currentColor">Ab</text>
+          </svg>
+        </span>
+        <span>英语</span>
       </button>
       <button class="tab-btn" data-tab="pageDiary" type="button">
         <span class="tab-ico">
-          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+          <svg viewBox="0 0 28 28" width="23" height="23" fill="none">
             <rect x="6" y="4" width="16" height="20" rx="4" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.2"/>
             <path d="M10.5 10H17.5M10.5 14.5H17.5M10.5 19H14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
@@ -1993,6 +2607,161 @@
         <span>日记本</span>
       </button>
     </nav>
+
+
+    <!-- ==================== 英语玩法选择轻抽屉 ==================== -->
+    <div class="sheet-mask" id="enModeMask">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h3 id="enModeTitle">选择今天的魔法玩法</h3>
+          <button class="icon-btn" id="btnCloseEnMode" type="button" style="width:32px;height:32px;font-size:16px;">×</button>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-sub);margin-top:-6px;" id="enModeSub">三项均衡玩：听力、拼写、开口说都拿下！</p>
+        <div class="mode-grid">
+          <button class="mode-btn listen" id="btnModeListen" type="button">
+            <span class="m-ico">🎧</span>
+            <strong>听音喂零食</strong>
+            <span>听英文选卡片</span>
+          </button>
+          <button class="mode-btn spell" id="btnModeSpell" type="button">
+            <span class="m-ico">🧩</span>
+            <strong>魔法拼拼乐</strong>
+            <span>自然拼读记拼写</span>
+          </button>
+          <button class="mode-btn chat" id="btnModeChat" type="button">
+            <span class="m-ico">💬</span>
+            <strong>萌宠小剧场</strong>
+            <span>情景对话学句型</span>
+          </button>
+          <button class="mode-btn speak" id="btnModeSpeak" type="button">
+            <span class="m-ico">🎤</span>
+            <strong>大声跟读秀</strong>
+            <span>敢开口得表扬</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 英语玩法 A：听音喂零食 ==================== -->
+    <div class="overlay" id="overlayEnListen">
+      <div class="overlay-header">
+        <button class="icon-btn" id="btnCloseEnListen" type="button" aria-label="返回">‹</button>
+        <h3 id="enListenTitle">听音喂零食</h3>
+        <span class="stat-pill" id="enListenCount" style="font-size:12px;">1/6</span>
+      </div>
+      <div class="overlay-body">
+        <div class="en-prog-bar"><div class="en-prog-fill" id="enListenProg"></div></div>
+        <div class="en-pet-row">
+          <div class="en-pet-mini" id="enListenPet"></div>
+          <div class="en-pet-say">
+            <p id="enListenPrompt">仔细听一听，小宠物想要哪一个？</p>
+            <div class="en-audio-btns">
+              <button class="diary-act-btn pink" id="btnEnListenPlay" type="button">🔊 再听一遍</button>
+              <button class="diary-act-btn" id="btnEnListenSlow" type="button">🐢 慢速听</button>
+            </div>
+          </div>
+        </div>
+        <div class="en-choice-grid" id="enListenChoices"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 英语玩法 B：魔法字母拼拼乐 ==================== -->
+    <div class="overlay" id="overlayEnSpell">
+      <div class="overlay-header">
+        <button class="icon-btn" id="btnCloseEnSpell" type="button" aria-label="返回">‹</button>
+        <h3 id="enSpellTitle">魔法拼拼乐</h3>
+        <span class="stat-pill" id="enSpellCount" style="font-size:12px;">1/5</span>
+      </div>
+      <div class="overlay-body">
+        <div class="en-prog-bar"><div class="en-prog-fill" id="enSpellProg"></div></div>
+        <div class="spell-stage">
+          <div class="spell-emo" id="enSpellEmo">🍎</div>
+          <div class="spell-cn" id="enSpellCn">苹果</div>
+          <div class="spell-phonics" id="enSpellPhonics">ap-ple</div>
+          <div class="en-audio-btns" style="justify-content:center;margin-top:8px;">
+            <button class="diary-act-btn pink" id="btnEnSpellPlay" type="button">🔊 听发音</button>
+            <button class="diary-act-btn" id="btnEnSpellSlow" type="button">🐢 慢速</button>
+            <button class="diary-act-btn" id="btnEnSpellHint" type="button">🐾 提示字母</button>
+          </div>
+          <div class="spell-slots" id="enSpellSlots"></div>
+          <div class="spell-legend"><span style="color:#E25B73;">●</span> 粉格是元音 (a e i o u) · <span style="color:#2B84DB;">●</span> 蓝格是辅音 · 点已填格子可退回</div>
+        </div>
+        <div class="spell-bank" id="enSpellBank"></div>
+      </div>
+      <div class="overlay-footer">
+        <button class="btn-3d soft" id="btnEnSpellClear" type="button">清空重拼</button>
+        <button class="btn-3d primary" id="btnEnSpellCheck" type="button" style="flex:1;">检查魔法拼写 ✨</button>
+      </div>
+    </div>
+
+    <!-- ==================== 英语玩法 C：萌宠小剧场 ==================== -->
+    <div class="overlay" id="overlayEnChat">
+      <div class="overlay-header">
+        <button class="icon-btn" id="btnCloseEnChat" type="button" aria-label="返回">‹</button>
+        <h3 id="enChatTitle">萌宠小剧场</h3>
+        <button class="icon-btn" id="btnEnChatCnToggle" type="button" style="font-size:13px;font-weight:800;">中</button>
+      </div>
+      <div class="overlay-body">
+        <div class="en-prog-bar"><div class="en-prog-fill" id="enChatProg"></div></div>
+        <div class="en-pet-row">
+          <div class="en-pet-mini" id="enChatPet"></div>
+          <div class="en-pet-say">
+            <p id="enChatHeadTxt">看小宠物说了什么，挑一句最棒的英文回答它吧！</p>
+            <button class="diary-act-btn pink" id="btnEnChatReplay" type="button">🔊 再听小宠物说</button>
+          </div>
+        </div>
+        <div class="chat-theater" id="enChatTheater"></div>
+        <div class="chat-opt-list" id="enChatOptions"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 英语玩法 D：大声跟读秀 ==================== -->
+    <div class="overlay" id="overlayEnSpeak">
+      <div class="overlay-header">
+        <button class="icon-btn" id="btnCloseEnSpeak" type="button" aria-label="返回">‹</button>
+        <h3 id="enSpeakTitle">大声跟读秀</h3>
+        <span class="stat-pill" id="enSpeakCount" style="font-size:12px;">1/5</span>
+      </div>
+      <div class="overlay-body">
+        <div class="en-prog-bar"><div class="en-prog-fill" id="enSpeakProg"></div></div>
+        <div class="speak-hero">
+          <div class="speak-emo" id="enSpeakEmo">🐱</div>
+          <div class="speak-word" id="enSpeakWord">cat</div>
+          <div class="speak-ph" id="enSpeakPh">c-a-t</div>
+          <div class="speak-cn" id="enSpeakCn">小猫</div>
+          <div class="speak-ex" id="enSpeakEx">I have a cute cat.</div>
+          <div class="en-audio-btns" style="justify-content:center;margin-top:12px;">
+            <button class="diary-act-btn pink" id="btnEnSpeakModel" type="button">🔊 示范读</button>
+            <button class="diary-act-btn" id="btnEnSpeakSlow" type="button">🐢 慢速读</button>
+          </div>
+          <div class="wave-box" id="enSpeakWave">
+            <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+          </div>
+          <div class="speak-cheer" id="enSpeakCheer"></div>
+        </div>
+      </div>
+      <div class="overlay-footer">
+        <button class="btn-3d mint" id="btnEnSpeakMic" type="button" style="flex:1;">🎤 我来大声读！</button>
+        <button class="btn-3d primary" id="btnEnSpeakNext" type="button" style="display:none;flex:1;">下一个 ›</button>
+      </div>
+    </div>
+
+    <!-- ==================== 单词图鉴详情小弹窗 ==================== -->
+    <div class="modal-mask" id="enDexMask">
+      <div class="modal-card" style="text-align:center;">
+        <div id="enDexEmo" style="font-size:58px;line-height:1.15;margin-bottom:4px;"></div>
+        <h2 id="enDexEn" style="font-size:28px;"></h2>
+        <div id="enDexPh" class="spell-phonics" style="margin:4px 0 8px;"></div>
+        <p id="enDexCn" style="font-size:16px;font-weight:800;color:var(--text-sub);margin-bottom:8px;"></p>
+        <p id="enDexEx" class="speak-ex" style="margin-bottom:14px;"></p>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-3d yellow sm" id="btnDexPlay" type="button" style="flex:1;">🔊 标准读</button>
+          <button class="btn-3d soft sm" id="btnDexSlow" type="button" style="flex:1;">🐢 慢速</button>
+          <button class="btn-3d primary sm" id="btnDexClose" type="button">好啦</button>
+        </div>
+      </div>
+    </div>
 
     <!-- ==================== 全屏玩法一：句子变变变 ==================== -->
     <div class="overlay" id="overlaySentence">
@@ -2186,7 +2955,7 @@
       <div class="overlay-body">
         <div class="card">
           <h4 style="font-size:15px;font-weight:800;margin-bottom:8px;">➕ 新增学校写话作业题目</h4>
-          <p style="font-size:12px;color:var(--text-sub);margin-bottom:10px;">录入后会自动出现在「闯关 → 故事小拼图」列表顶部，直接用 4 步引导完成作业。</p>
+          <p style="font-size:12px;color:var(--text-sub);margin-bottom:10px;">录入后会自动出现在「写话 → 故事小拼图」列表顶部，直接用 4 步引导完成作业。</p>
           <div class="form-group">
             <label for="hwTitle">题目名称</label>
             <input type="text" class="magic-input" id="hwTitle" placeholder="例如：观察家里的一盆小绿萝" />
@@ -2200,6 +2969,19 @@
             <input type="text" class="magic-input" id="hwWords" placeholder="例如：翠绿 嫩芽 舒展 悄悄 惊喜" />
           </div>
           <button class="btn-3d mint full sm" id="btnAddHomework" type="button">添加到闯关列表</button>
+        </div>
+
+        <div class="card">
+          <h4 style="font-size:15px;font-weight:800;margin-bottom:8px;">📚 导入本周学校英语听写词单</h4>
+          <p style="font-size:12px;color:var(--text-sub);margin-bottom:10px;">每行写一个「英文 中文」（用空格分隔），导入后会在「英语魔法岛」顶部生成专属练习关，直接用听音/拼词/跟读练听写。</p>
+          <div class="form-group">
+            <label for="enCustomInput">听写词单（最多 20 个）</label>
+            <textarea class="magic-input" id="enCustomInput" rows="4" placeholder="pencil 铅笔&#10;eraser 橡皮&#10;yellow 黄色"></textarea>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-3d mint sm" id="btnSaveEnCustom" type="button" style="flex:1;">生成本周听写关</button>
+            <button class="btn-3d soft sm" id="btnClearEnCustom" type="button">清空词单</button>
+          </div>
         </div>
 
         <div class="card">
@@ -2270,7 +3052,9 @@
         '写一句变长一点的话，我就请你吃小饼干～',
         '不知道写什么？先悄悄告诉我你的心情呀！',
         '呼噜呼噜～摸摸我就会冒出好多好词哦！',
-        '用手机键盘的小话筒说出来，写话超轻松！'
+        '用手机键盘的小话筒说出来，写话超轻松！',
+        'Good job! 每天学 5 个英语单词也很简单～',
+        'Hello! 今天想先写魔法句还是玩英语？'
       ];
 
       // 高清绘本萌宠透明 WebP 立绘（内联 Base64，零外链离线秒开）
@@ -3030,6 +3814,14 @@
             }
           ],
           drafts: {},
+          english: {
+            masteredWords: ['cat', 'dog', 'apple', 'red'],
+            wrongWords: {},
+            unitStars: { u1: 0, u2: 0, u3: 0, u4: 0, u5: 0, u6: 0 },
+            customWords: [],
+            voiceMode: 'auto',
+            showCn: true
+          },
           aiConfig: {
             mode: 'rule',
             endpoint: '',
@@ -3056,7 +3848,22 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return createDefaultState();
           const parsed = JSON.parse(raw);
-          return { ...createDefaultState(), ...parsed };
+          const def = createDefaultState();
+          return {
+            ...def,
+            ...parsed,
+            pet: { ...def.pet, ...(parsed.pet || {}) },
+            equipped: { ...def.equipped, ...(parsed.equipped || {}) },
+            english: {
+              ...def.english,
+              ...(parsed.english || {}),
+              masteredWords: Array.isArray(parsed.english?.masteredWords) ? parsed.english.masteredWords : def.english.masteredWords,
+              wrongWords: { ...(parsed.english?.wrongWords || {}) },
+              unitStars: { ...def.english.unitStars, ...(parsed.english?.unitStars || {}) },
+              customWords: Array.isArray(parsed.english?.customWords) ? parsed.english.customWords : []
+            },
+            aiConfig: { ...def.aiConfig, ...(parsed.aiConfig || {}) }
+          };
         } catch {
           return createDefaultState();
         }
@@ -3310,6 +4117,10 @@
         document.getElementById('statWorks').textContent = works;
         document.getElementById('statWords').textContent = words;
         document.getElementById('statStars').textContent = stars;
+        const enM = (state.english && state.english.masteredWords ? state.english.masteredWords.length : 0);
+        const enW = (state.english && state.english.wrongWords ? Object.keys(state.english.wrongWords).length : 0);
+        document.getElementById('diaryEnMastered').textContent = enM;
+        document.getElementById('diaryEnMonster').textContent = enW > 0 ? `小怪兽 ${enW} 只` : '小怪兽已清空';
 
         const list = document.getElementById('diaryList');
         if (works === 0) {
@@ -3811,11 +4622,865 @@
       /* ==========================================================
          十四、Tab 切换与全部事件绑定
          ========================================================== */
+      /* ==========================================================
+         十六、人教版 PEP 三年级英语魔法岛（6 大单元 · 48 词 · 18 组对话）
+         ========================================================== */
+      const PEP_ENGLISH_UNITS = [
+        {
+          id: 'u1', title: '文具魔法袋', sub: 'PEP 三上 U1 · Stationery', icon: '🎒', bg: '#FFF1D6',
+          words: [
+            { en: 'ruler',  phonics: 'ru-ler',   cn: '尺子',   emoji: '📏', example: 'I have a ruler.' },
+            { en: 'pencil', phonics: 'pen-cil',  cn: '铅笔',   emoji: '✏️', example: 'This is my yellow pencil.' },
+            { en: 'eraser', phonics: 'e-ra-ser', cn: '橡皮',   emoji: '🧽', example: 'I have an eraser.' },
+            { en: 'crayon', phonics: 'cray-on',  cn: '蜡笔',   emoji: '🖍️', example: 'Show me your crayon.' },
+            { en: 'bag',    phonics: 'b-a-g',    cn: '书包',   emoji: '🎒', example: 'Carry your cute bag.' },
+            { en: 'pen',    phonics: 'p-e-n',    cn: '钢笔',   emoji: '🖊️', example: 'I have a blue pen.' },
+            { en: 'book',   phonics: 'b-oo-k',   cn: '书本',   emoji: '📘', example: 'Open your book, please.' },
+            { en: 'box',    phonics: 'b-o-x',    cn: '盒子',   emoji: '📦', example: 'Open your pencil box.' }
+          ],
+          dialogues: [
+            {
+              pet: 'Hello! I have a ruler.', petCn: '你好！我有一把尺子。',
+              options: [
+                { en: 'Me too!', cn: '我也有！', ok: true },
+                { en: 'Goodbye!', cn: '再见！', ok: false },
+                { en: "I'm fine.", cn: '我很好。', ok: false }
+              ]
+            },
+            {
+              pet: 'Open your pencil box, please.', petCn: '请打开你的铅笔盒。',
+              options: [
+                { en: 'OK! Here it is.', cn: '好的！在这里。', ok: true },
+                { en: "I'm nine.", cn: '我九岁了。', ok: false },
+                { en: 'It is a duck.', cn: '它是一只鸭子。', ok: false }
+              ]
+            },
+            {
+              pet: "Let's go to school!", petCn: '我们一起去上学吧！',
+              options: [
+                { en: 'Great! Carry my bag.', cn: '太棒了！背上我的书包。', ok: true },
+                { en: 'Have some fish.', cn: '吃点鱼吧。', ok: false },
+                { en: 'Thank you.', cn: '谢谢你。', ok: false }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'u2', title: '彩虹调色盘', sub: 'PEP 三上 U2 · Colours', icon: '🎨', bg: '#FFE8F0',
+          words: [
+            { en: 'red',    phonics: 'r-e-d',     cn: '红色', emoji: '🔴', example: 'I see red!' },
+            { en: 'yellow', phonics: 'yel-low',   cn: '黄色', emoji: '💛', example: 'The duck is yellow.' },
+            { en: 'green',  phonics: 'gr-ee-n',   cn: '绿色', emoji: '💚', example: 'Show me green.' },
+            { en: 'blue',   phonics: 'bl-ue',     cn: '蓝色', emoji: '💙', example: 'The sky is blue.' },
+            { en: 'white',  phonics: 'wh-i-te',   cn: '白色', emoji: '🤍', example: 'The rabbit is white.' },
+            { en: 'black',  phonics: 'bl-a-ck',   cn: '黑色', emoji: '🖤', example: 'I have a black pen.' },
+            { en: 'orange', phonics: 'o-ran-ge',  cn: '橙色', emoji: '🧡', example: 'Colour it orange.' },
+            { en: 'brown',  phonics: 'br-ow-n',   cn: '棕色', emoji: '🤎', example: 'The bear is brown.' }
+          ],
+          dialogues: [
+            {
+              pet: 'Good morning, little star!', petCn: '早上好，小星星！',
+              options: [
+                { en: 'Good morning!', cn: '早上好！', ok: true },
+                { en: 'Good night!', cn: '晚安！', ok: false },
+                { en: 'Colour it red.', cn: '把它涂成红色。', ok: false }
+              ]
+            },
+            {
+              pet: 'What colour do you see?', petCn: '你看到了什么颜色？',
+              options: [
+                { en: 'I see red and yellow!', cn: '我看到了红色和黄色！', ok: true },
+                { en: "I'm eight years old.", cn: '我八岁了。', ok: false },
+                { en: 'Open your book.', cn: '打开你的书。', ok: false }
+              ]
+            },
+            {
+              pet: "Let's paint! Colour the bear brown.", petCn: '我们来画画吧！把小熊涂成棕色。',
+              options: [
+                { en: 'OK! Nice brown bear.', cn: '好呀！漂亮的棕色小熊。', ok: true },
+                { en: 'No, I have a pen.', cn: '不，我有一支钢笔。', ok: false },
+                { en: 'See you!', cn: '再见！', ok: false }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'u3', title: '萌宠动物园', sub: 'PEP 三上 U4 · Animals', icon: '🐼', bg: '#E3F8EE',
+          words: [
+            { en: 'cat',    phonics: 'c-a-t',    cn: '小猫', emoji: '🐱', example: 'Look at the cat!' },
+            { en: 'dog',    phonics: 'd-o-g',    cn: '小狗', emoji: '🐶', example: 'The dog is cute.' },
+            { en: 'duck',   phonics: 'd-u-ck',   cn: '鸭子', emoji: '🦆', example: "It's a yellow duck." },
+            { en: 'pig',    phonics: 'p-i-g',    cn: '小猪', emoji: '🐷', example: 'The pig is fat and pink.' },
+            { en: 'bear',   phonics: 'b-ear',    cn: '小熊', emoji: '🐻', example: 'I like the brown bear.' },
+            { en: 'tiger',  phonics: 'ti-ger',   cn: '老虎', emoji: '🐯', example: "What's that? It's a tiger." },
+            { en: 'panda',  phonics: 'pan-da',   cn: '熊猫', emoji: '🐼', example: 'I love the funny panda.' },
+            { en: 'monkey', phonics: 'mon-key',  cn: '猴子', emoji: '🐵', example: 'Act like a monkey!' }
+          ],
+          dialogues: [
+            {
+              pet: "What's this? Quack, quack!", petCn: '这是什么？嘎嘎嘎！',
+              options: [
+                { en: "It's a duck!", cn: '它是一只鸭子！', ok: true },
+                { en: "It's a blue pen.", cn: '它是一支蓝钢笔。', ok: false },
+                { en: 'I like milk.', cn: '我喜欢牛奶。', ok: false }
+              ]
+            },
+            {
+              pet: 'Look at the funny panda!', petCn: '看那只滑稽的熊猫！',
+              options: [
+                { en: 'Cool! I like it.', cn: '太酷了！我喜欢它。', ok: true },
+                { en: 'Good afternoon.', cn: '下午好。', ok: false },
+                { en: 'Carry your bag.', cn: '背上你的书包。', ok: false }
+              ]
+            },
+            {
+              pet: 'Do you like the cute cat?', petCn: '你喜欢这只可爱的小猫吗？',
+              options: [
+                { en: 'Yes, I do!', cn: '是的，我喜欢！', ok: true },
+                { en: 'Five books.', cn: '五本书。', ok: false },
+                { en: 'Thank you, Dad.', cn: '谢谢你，爸爸。', ok: false }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'u4', title: '甜甜美食屋', sub: 'PEP 三上 U5 · Food', icon: '🍰', bg: '#FFF4E2',
+          words: [
+            { en: 'bread', phonics: 'br-ea-d', cn: '面包', emoji: '🍞', example: 'Have some bread.' },
+            { en: 'juice', phonics: 'j-ui-ce', cn: '果汁', emoji: '🧃', example: "I'd like some juice." },
+            { en: 'egg',   phonics: 'e-gg',    cn: '鸡蛋', emoji: '🥚', example: 'Eat an egg for breakfast.' },
+            { en: 'milk',  phonics: 'm-i-lk',  cn: '牛奶', emoji: '🥛', example: 'Drink some milk.' },
+            { en: 'water', phonics: 'wa-ter',  cn: '水',   emoji: '💧', example: 'Can I have some water?' },
+            { en: 'cake',  phonics: 'c-a-ke',  cn: '蛋糕', emoji: '🍰', example: 'The cake is sweet.' },
+            { en: 'fish',  phonics: 'f-i-sh',  cn: '鱼',   emoji: '🐟', example: 'Have some fish, please.' },
+            { en: 'rice',  phonics: 'r-i-ce',  cn: '米饭', emoji: '🍚', example: 'I like white rice.' }
+          ],
+          dialogues: [
+            {
+              pet: "I'm hungry! I'd like some bread.", petCn: '我饿了！我想要一些面包。',
+              options: [
+                { en: 'Here you are.', cn: '给你。', ok: true },
+                { en: 'Look at me.', cn: '看着我。', ok: false },
+                { en: 'Who is she?', cn: '她是谁？', ok: false }
+              ]
+            },
+            {
+              pet: 'Can I have some water, please?', petCn: '请问能给我一些水吗？',
+              options: [
+                { en: 'Sure! Here you are.', cn: '当然可以！给你。', ok: true },
+                { en: 'No, it is a dog.', cn: '不，它是一只狗。', ok: false },
+                { en: 'Good morning!', cn: '早上好！', ok: false }
+              ]
+            },
+            {
+              pet: 'Have some cake!', petCn: '吃点蛋糕吧！',
+              options: [
+                { en: 'Thank you! Yummy!', cn: '谢谢！真好吃！', ok: true },
+                { en: 'Open your bag.', cn: '打开你的书包。', ok: false },
+                { en: 'Nice to meet you.', cn: '很高兴见到你。', ok: false }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'u5', title: '香甜水果篮', sub: 'PEP 三下 U5 · Fruits', icon: '🍓', bg: '#FFEAF2',
+          words: [
+            { en: 'apple',  phonics: 'ap-ple',  cn: '苹果', emoji: '🍎', example: 'I like red apples.' },
+            { en: 'pear',   phonics: 'p-ear',   cn: '梨子', emoji: '🍐', example: 'Do you like pears?' },
+            { en: 'banana', phonics: 'ba-na-na',cn: '香蕉', emoji: '🍌', example: 'The banana is yellow.' },
+            { en: 'grape',  phonics: 'gr-a-pe', cn: '葡萄', emoji: '🍇', example: 'Have some sweet grapes.' },
+            { en: 'peach',  phonics: 'p-ea-ch', cn: '桃子', emoji: '🍑', example: 'The peach is pink.' },
+            { en: 'melon',  phonics: 'me-lon',  cn: '甜瓜', emoji: '🍈', example: 'I eat sweet melon.' },
+            { en: 'berry',  phonics: 'ber-ry',  cn: '浆果', emoji: '🍓', example: 'What a cute berry!' },
+            { en: 'lemon',  phonics: 'le-mon',  cn: '柠檬', emoji: '🍋', example: 'The lemon is sour.' }
+          ],
+          dialogues: [
+            {
+              pet: 'Do you like pears?', petCn: '你喜欢梨子吗？',
+              options: [
+                { en: 'Yes, I do.', cn: '是的，我喜欢。', ok: true },
+                { en: "It's a ruler.", cn: '它是一把尺子。', ok: false },
+                { en: 'Hello, Miss White.', cn: '你好，怀特老师。', ok: false }
+              ]
+            },
+            {
+              pet: 'Honey, have some grapes!', petCn: '宝贝，吃点葡萄吧！',
+              options: [
+                { en: 'Thanks! I like grapes.', cn: '谢谢！我喜欢葡萄。', ok: true },
+                { en: 'Goodbye, Dad.', cn: '再见，爸爸。', ok: false },
+                { en: 'Show me blue.', cn: '给我看蓝色。', ok: false }
+              ]
+            },
+            {
+              pet: "Let's buy some fruit!", petCn: '我们去买些水果吧！',
+              options: [
+                { en: 'OK! I like apples.', cn: '好的！我喜欢苹果。', ok: true },
+                { en: 'Eat an egg.', cn: '吃一个鸡蛋。', ok: false },
+                { en: "I'm a tiger.", cn: '我是一只老虎。', ok: false }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'u6', title: '温暖一家人', sub: 'PEP 三下 U2 · Family', icon: '🏡', bg: '#EFEAFF',
+          words: [
+            { en: 'father',  phonics: 'fa-ther',  cn: '爸爸', emoji: '👨', example: 'He is my father.' },
+            { en: 'mother',  phonics: 'mo-ther',  cn: '妈妈', emoji: '👩', example: 'She is my mother.' },
+            { en: 'sister',  phonics: 'sis-ter',  cn: '姐妹', emoji: '👧', example: 'This is my cute sister.' },
+            { en: 'brother', phonics: 'bro-ther', cn: '兄弟', emoji: '👦', example: 'My brother is tall.' },
+            { en: 'grandpa', phonics: 'grand-pa', cn: '爷爷', emoji: '👴', example: 'I love my grandpa.' },
+            { en: 'grandma', phonics: 'grand-ma', cn: '奶奶', emoji: '👵', example: 'My grandma is kind.' },
+            { en: 'friend',  phonics: 'fri-end',  cn: '朋友', emoji: '🤝', example: 'You are my good friend.' },
+            { en: 'teacher', phonics: 'tea-cher', cn: '老师', emoji: '🧑‍🏫', example: 'Nice to meet you, teacher!' }
+          ],
+          dialogues: [
+            {
+              pet: "Who's that woman?", petCn: '那位女士是谁呀？',
+              options: [
+                { en: "She's my mother.", cn: '她是我的妈妈。', ok: true },
+                { en: "It's a banana.", cn: '它是一根香蕉。', ok: false },
+                { en: 'Colour it green.', cn: '把它涂成绿色。', ok: false }
+              ]
+            },
+            {
+              pet: 'Nice to meet you!', petCn: '很高兴见到你！',
+              options: [
+                { en: 'Nice to meet you, too!', cn: '我也很高兴见到你！', ok: true },
+                { en: 'Have some bread.', cn: '吃点面包吧。', ok: false },
+                { en: 'Close your book.', cn: '合上你的书。', ok: false }
+              ]
+            },
+            {
+              pet: 'Welcome back to school!', petCn: '欢迎回到学校！',
+              options: [
+                { en: 'Thank you, teacher!', cn: '谢谢老师！', ok: true },
+                { en: 'No, I like fish.', cn: '不，我喜欢鱼。', ok: false },
+                { en: "It's black.", cn: '它是黑色的。', ok: false }
+              ]
+            }
+          ]
+        }
+      ];
+
+      function getAllEnglishUnits() {
+        const list = [...PEP_ENGLISH_UNITS];
+        const cw = (state.english && state.english.customWords) || [];
+        if (cw.length > 0) {
+          list.unshift({
+            id: 'u_custom',
+            isCustom: true,
+            title: '本周学校听写',
+            sub: `家长录入 · 共 ${cw.length} 词`,
+            icon: '📚',
+            bg: '#E8F3FF',
+            words: cw,
+            dialogues: []
+          });
+        }
+        return list;
+      }
+
+      function getAllEnglishWords() {
+        return getAllEnglishUnits().flatMap(u => u.words.map(w => ({ ...w, unitId: u.id, unitTitle: u.title })));
+      }
+
+      function shuffleArr(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      /* WebAudio 童趣轻量音效 */
+      let _audioCtx = null;
+      function playSfx(kind) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!_audioCtx) _audioCtx = new Ctx();
+          if (_audioCtx.state === 'suspended') _audioCtx.resume();
+          const now = _audioCtx.currentTime;
+          const tone = (freq, start, dur, type = 'sine', vol = 0.09) => {
+            const osc = _audioCtx.createOscillator();
+            const gain = _audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now + start);
+            gain.gain.setValueAtTime(vol, now + start);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+            osc.connect(gain);
+            gain.connect(_audioCtx.destination);
+            osc.start(now + start);
+            osc.stop(now + start + dur + 0.02);
+          };
+          if (kind === 'tap') tone(620, 0, 0.07, 'triangle', 0.06);
+          else if (kind === 'ok') { tone(523, 0, 0.12); tone(659, 0.09, 0.12); tone(784, 0.18, 0.22); }
+          else if (kind === 'wrong') { tone(300, 0, 0.15, 'triangle', 0.08); tone(240, 0.12, 0.20, 'triangle', 0.07); }
+          else if (kind === 'win') { tone(523, 0, 0.14); tone(659, 0.11, 0.14); tone(784, 0.22, 0.14); tone(1046, 0.34, 0.34); }
+        } catch {}
+      }
+
+      /* 双通道标准英文发音（在线美音优先 + 系统语音自动降级，慢速恒走系统语音） */
+      let _enAudioObj = null;
+      function speakEnglish(text, opts = {}) {
+        const clean = String(text || '').trim();
+        if (!clean) return;
+        const slow = Boolean(opts.slow);
+        const mode = (state.english && state.english.voiceMode) || 'auto';
+
+        const fallbackSynth = () => {
+          if (!('speechSynthesis' in window)) {
+            showToast('当前设备暂不支持英文发音');
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(clean);
+          u.lang = 'en-US';
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          const pick = voices.find(v => /en[-_]US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+          if (pick) u.voice = pick;
+          u.rate = slow ? 0.65 : 0.90;
+          u.pitch = 1.05;
+          window.speechSynthesis.speak(u);
+        };
+
+        if (slow || mode === 'offline') {
+          fallbackSynth();
+          return;
+        }
+        try {
+          if (_enAudioObj) {
+            _enAudioObj.pause();
+            _enAudioObj = null;
+          }
+          const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=2`;
+          const audio = new Audio(url);
+          _enAudioObj = audio;
+          let fellBack = false;
+          const doFallback = () => {
+            if (!fellBack) {
+              fellBack = true;
+              fallbackSynth();
+            }
+          };
+          audio.addEventListener('error', doFallback, { once: true });
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') p.catch(doFallback);
+        } catch {
+          fallbackSynth();
+        }
+      }
+
+      function markWordMastered(enWord) {
+        const k = enWord.toLowerCase();
+        if (!state.english.masteredWords.includes(k)) {
+          state.english.masteredWords.push(k);
+        }
+      }
+
+      function recordWordWrong(enWord) {
+        const k = enWord.toLowerCase();
+        state.english.wrongWords[k] = 2; // 需要连续答对 2 次才能变回小花朵
+      }
+
+      function recordWordCorrect(enWord, isMonsterReview) {
+        const k = enWord.toLowerCase();
+        markWordMastered(k);
+        if (state.english.wrongWords[k]) {
+          state.english.wrongWords[k] -= 1;
+          if (state.english.wrongWords[k] <= 0) {
+            delete state.english.wrongWords[k];
+            if (isMonsterReview) {
+              state.pet.flowers += 10;
+              showToast(`🎉 消灭「${enWord}」小怪兽！+10 小花朵`);
+            }
+          }
+        }
+      }
+
+      /* ---------- 英语 Tab 渲染 ---------- */
+      let currentEnTab = 'units';
+      let activeEnUnit = null;
+
+      function renderEnglishPage() {
+        const enState = state.english;
+        document.getElementById('btnToggleEnVoice').textContent = enState.voiceMode === 'offline' ? '📱 离线朗读' : '🔊 智能美音';
+        document.getElementById('enSegUnits').classList.toggle('active', currentEnTab === 'units');
+        document.getElementById('enSegDex').classList.toggle('active', currentEnTab === 'dex');
+        document.getElementById('enSegMonster').classList.toggle('active', currentEnTab === 'monster');
+
+        const monsterCount = Object.keys(enState.wrongWords || {}).length;
+        document.getElementById('enSegMonster').textContent = monsterCount > 0 ? `错词怪兽(${monsterCount})` : '错词怪兽';
+
+        const area = document.getElementById('enContentArea');
+        if (currentEnTab === 'units') {
+          const units = getAllEnglishUnits();
+          area.innerHTML = units.map(u => {
+            const done = u.words.filter(w => enState.masteredWords.includes(w.en.toLowerCase())).length;
+            const pct = u.words.length ? Math.round((done / u.words.length) * 100) : 0;
+            const st = (enState.unitStars && enState.unitStars[u.id]) || 0;
+            const starsHtml = [1, 2, 3].map(n => `<span>${n <= st ? '⭐' : '☆'}</span>`).join('');
+            return `<button class="en-unit-card" data-en-unit="${u.id}" type="button">
+              <div class="en-unit-icon" style="background:${u.bg};">${u.icon}</div>
+              <div class="en-unit-body">
+                <h4>${escapeHtml(u.title)}</h4>
+                <div class="en-unit-sub">${escapeHtml(u.sub)}</div>
+                <div class="en-mini-prog">
+                  <div class="en-mini-track"><div class="en-mini-fill" style="width:${pct}%"></div></div>
+                  <span class="en-mini-txt">${done}/${u.words.length} 词</span>
+                </div>
+              </div>
+              <div class="stars-row">${starsHtml}</div>
+            </button>`;
+          }).join('');
+          area.querySelectorAll('[data-en-unit]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              playSfx('tap');
+              openEnModeSheet(btn.dataset.enUnit);
+            });
+          });
+        } else if (currentEnTab === 'dex') {
+          const units = getAllEnglishUnits();
+          area.innerHTML = units.map(u => {
+            const cards = u.words.map(w => {
+              const mastered = enState.masteredWords.includes(w.en.toLowerCase());
+              return `<button class="dex-card ${mastered ? 'mastered' : 'locked'}" data-dex-word="${escapeHtml(w.en)}" data-dex-unit="${u.id}" type="button">
+                <span class="dx-emo">${w.emoji}</span>
+                <span class="dx-en">${escapeHtml(w.en)}</span>
+                <span class="dx-cn">${escapeHtml(w.cn)}</span>
+              </button>`;
+            }).join('');
+            const done = u.words.filter(w => enState.masteredWords.includes(w.en.toLowerCase())).length;
+            return `<div>
+              <div class="dex-section-title"><span>${u.icon} ${escapeHtml(u.title)}</span><span>${done}/${u.words.length} 已点亮</span></div>
+              <div class="dex-grid">${cards}</div>
+            </div>`;
+          }).join('');
+          area.querySelectorAll('[data-dex-word]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const unit = units.find(u => u.id === btn.dataset.dexUnit);
+              const w = unit && unit.words.find(x => x.en === btn.dataset.dexWord);
+              if (!w) return;
+              playSfx('tap');
+              speakEnglish(w.en);
+              document.getElementById('enDexEmo').textContent = w.emoji;
+              document.getElementById('enDexEn').textContent = w.en;
+              document.getElementById('enDexPh').textContent = w.phonics || w.en;
+              document.getElementById('enDexCn').textContent = w.cn;
+              document.getElementById('enDexEx').textContent = w.example || `I like ${w.en}!`;
+              document.getElementById('enDexMask').dataset.currWord = w.en;
+              document.getElementById('enDexMask').classList.add('open');
+            });
+          });
+        } else {
+          // 错词怪兽口袋
+          const allWords = getAllEnglishWords();
+          const keys = Object.keys(enState.wrongWords || {});
+          if (keys.length === 0) {
+            area.innerHTML = `<div class="monster-hero">
+              <div class="m-big">🎉</div>
+              <div style="font-size:17px;font-weight:900;margin-bottom:4px;">太棒啦！没有调皮小怪兽</div>
+              <div style="font-size:13px;color:var(--text-sub);line-height:1.5;">答错的单词会自动躲进这里，复习连对 2 次就能把它们变成小花朵！</div>
+            </div>`;
+          } else {
+            const listHtml = keys.map(k => {
+              const found = allWords.find(w => w.en.toLowerCase() === k) || { en: k, cn: '复习单词', emoji: '👾', phonics: k };
+              const left = enState.wrongWords[k];
+              return `<div class="monster-item">
+                <span class="mi-emo">${found.emoji}</span>
+                <div class="mi-info"><strong>${escapeHtml(found.en)}</strong><span>${escapeHtml(found.cn)} · ${escapeHtml(found.phonics || '')}</span></div>
+                <span class="monster-badge">还差 ${left} 次</span>
+                <button class="icon-btn" data-m-speak="${escapeHtml(found.en)}" type="button" style="width:34px;height:34px;font-size:15px;">🔊</button>
+              </div>`;
+            }).join('');
+            area.innerHTML = `<div class="monster-hero">
+              <div class="m-big">👾</div>
+              <div style="font-size:16px;font-weight:900;margin-bottom:4px;">抓到 ${keys.length} 只淘气小怪兽</div>
+              <div style="font-size:12.5px;color:var(--text-sub);margin-bottom:12px;">每消灭 1 只奖励 10 朵小花朵！</div>
+              <button class="btn-3d primary sm full" id="btnStartMonsterFight" type="button">⚔️ 一键消灭小怪兽</button>
+            </div>
+            <div class="monster-list" style="margin-top:4px;">${listHtml}</div>`;
+            area.querySelectorAll('[data-m-speak]').forEach(btn => {
+              btn.addEventListener('click', () => speakEnglish(btn.dataset.mSpeak));
+            });
+            document.getElementById('btnStartMonsterFight').addEventListener('click', () => {
+              const reviewWords = keys.map(k => allWords.find(w => w.en.toLowerCase() === k)).filter(Boolean);
+              if (reviewWords.length > 0) {
+                startEnListen({ id: 'monster', title: '消灭错词怪兽', words: reviewWords }, true);
+              }
+            });
+          }
+        }
+      }
+
+      function openEnModeSheet(unitId) {
+        activeEnUnit = getAllEnglishUnits().find(u => u.id === unitId);
+        if (!activeEnUnit) return;
+        document.getElementById('enModeTitle').textContent = `${activeEnUnit.icon} ${activeEnUnit.title}`;
+        document.getElementById('enModeSub').textContent = `${activeEnUnit.sub} · 挑一个喜欢的魔法玩法吧`;
+        const chatBtn = document.getElementById('btnModeChat');
+        chatBtn.disabled = !activeEnUnit.dialogues || activeEnUnit.dialogues.length === 0;
+        document.getElementById('enModeMask').classList.add('open');
+      }
+
+      /* ---------- 英语统一结算（复用 overlayResult 庆祝页） ---------- */
+      function finishEnglishSession({ unitId, title, modeName, stars, correctCount, totalCount, learnedList, tipText }) {
+        const oldLv = getLevelInfo(state.pet.exp).lv;
+        const flowers = 10 + stars * 8;
+        const exp = 15 + stars * 7;
+        state.pet.flowers += flowers;
+        state.pet.exp += exp;
+        const today = getTodayStr();
+        if (state.pet.lastActiveDate !== today) {
+          state.pet.streak += 1;
+          state.pet.lastActiveDate = today;
+        }
+        if (unitId && unitId !== 'monster') {
+          const prev = (state.english.unitStars && state.english.unitStars[unitId]) || 0;
+          if (stars > prev) state.english.unitStars[unitId] = stars;
+        }
+        saveState();
+        const newLv = getLevelInfo(state.pet.exp).lv;
+
+        document.querySelectorAll('#overlayEnListen,#overlayEnSpell,#overlayEnChat,#overlayEnSpeak').forEach(el => el.classList.remove('open'));
+        playSfx('win');
+
+        const starSvg = filled => `<svg viewBox="0 0 36 36" width="38" height="38" style="vertical-align:middle;" aria-hidden="true"><path d="M18 3 L22.6 12.6 L33.2 14 L25.5 21.4 L27.4 32 L18 26.8 L8.6 32 L10.5 21.4 L2.8 14 L13.4 12.6 Z" fill="${filled ? '#FFC83D' : '#F1E4D8'}" stroke="${filled ? '#D99214' : '#D5C2B0'}" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+        document.getElementById('resultEngineBadge').textContent = `${modeName} · 通关啦！`;
+        document.getElementById('resultStars').innerHTML = [1, 2, 3].map(n => starSvg(n <= stars)).join('');
+        document.getElementById('resultPetWrap').innerHTML = renderPetSVG(state.pet.type, state.equipped.head, state.equipped.acc);
+        document.getElementById('resultLevelUp').style.display = newLv > oldLv ? 'block' : 'none';
+        document.getElementById('resultFlowers').textContent = `+${flowers} 小花朵`;
+        document.getElementById('resultExp').textContent = `+${exp} 成长值`;
+        document.getElementById('resultWorkText').textContent = `${title}：共挑战 ${totalCount} 题，顺利完成 ${correctCount} 题！\n本次点亮：${learnedList.join('、')}`;
+        document.getElementById('resultPraises').innerHTML = `<div class="fb-item praise">🌟 Wonderful! ${state.pet.name}为你拍手欢呼，你的英语魔法又升级啦！</div>`;
+        document.getElementById('resultTips').innerHTML = `<div class="fb-item tip">💡 ${escapeHtml(tipText || '再去「单词图鉴」点一点，听听今天学过的新单词吧！')}</div>`;
+        document.getElementById('resultSample').textContent = '每日小目标：听音 + 拼词 + 跟读各玩 1 局，三天就能记牢一整单元！';
+
+        document.getElementById('overlayResult').classList.add('open');
+        launchConfetti();
+        renderHome();
+        renderEnglishPage();
+        renderDiary();
+      }
+
+      /* ---------- 玩法 A：听音喂零食 ---------- */
+      let enListenState = { unit: null, queue: [], idx: 0, okCount: 0, isMonster: false, locked: false };
+
+      function startEnListen(unit, isMonster = false) {
+        const pool = shuffleArr(unit.words);
+        const queue = isMonster ? pool.slice(0, 6) : pool.slice(0, Math.min(6, pool.length));
+        enListenState = { unit, queue, idx: 0, okCount: 0, isMonster, locked: false };
+        document.getElementById('enListenTitle').textContent = `🎧 ${unit.title}`;
+        document.getElementById('enListenPet').innerHTML = renderPetSVG(state.pet.type, state.equipped.head, state.equipped.acc);
+        document.getElementById('overlayEnListen').classList.add('open');
+        renderEnListenQ();
+      }
+
+      function renderEnListenQ() {
+        const st = enListenState;
+        const curr = st.queue[st.idx];
+        st.locked = false;
+        document.getElementById('enListenCount').textContent = `${st.idx + 1}/${st.queue.length}`;
+        document.getElementById('enListenProg').style.width = `${(st.idx / st.queue.length) * 100}%`;
+        document.getElementById('enListenPrompt').textContent = `仔细听一听，${state.pet.name}想要哪一个？`;
+
+        const allPool = getAllEnglishWords().filter(w => w.en.toLowerCase() !== curr.en.toLowerCase());
+        const distractors = shuffleArr(allPool).slice(0, 3);
+        const options = shuffleArr([curr, ...distractors]);
+
+        const grid = document.getElementById('enListenChoices');
+        grid.innerHTML = options.map(o => `<button class="en-choice-card" data-ans="${escapeHtml(o.en)}" type="button">
+          <span class="ec-emo">${o.emoji}</span>
+          <span class="ec-cn">${escapeHtml(o.cn)}</span>
+          <span class="ec-en">${escapeHtml(o.en)}</span>
+        </button>`).join('');
+
+        grid.querySelectorAll('.en-choice-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (st.locked) return;
+            const picked = btn.dataset.ans;
+            if (picked.toLowerCase() === curr.en.toLowerCase()) {
+              st.locked = true;
+              st.okCount += 1;
+              btn.classList.add('correct', 'reveal');
+              playSfx('ok');
+              recordWordCorrect(curr.en, st.isMonster);
+              const petBox = document.getElementById('enListenPet');
+              petBox.classList.remove('happy'); void petBox.offsetWidth; petBox.classList.add('happy');
+              document.getElementById('enListenPrompt').textContent = `🎉 答对啦！这就是 ${curr.en}（${curr.cn}）`;
+              setTimeout(() => {
+                if (st.idx + 1 < st.queue.length) {
+                  st.idx += 1;
+                  renderEnListenQ();
+                } else {
+                  const stars = st.okCount >= st.queue.length ? 3 : (st.okCount >= Math.ceil(st.queue.length * 0.6) ? 2 : 1);
+                  finishEnglishSession({
+                    unitId: st.unit.id, title: st.unit.title, modeName: '听音喂零食',
+                    stars, correctCount: st.okCount, totalCount: st.queue.length,
+                    learnedList: st.queue.map(w => w.en),
+                    tipText: '听不清的单词记得点「🐢 慢速听」，答错的词已帮你收进「错词怪兽」！'
+                  });
+                }
+              }, 850);
+            } else {
+              btn.classList.add('wrong', 'reveal');
+              playSfx('wrong');
+              recordWordWrong(curr.en);
+              document.getElementById('enListenPrompt').textContent = `再听一遍试试呀～刚才那个是 ${picked}`;
+              setTimeout(() => speakEnglish(curr.en, { slow: true }), 260);
+            }
+          });
+        });
+
+        setTimeout(() => speakEnglish(curr.en), 220);
+      }
+
+      /* ---------- 玩法 B：魔法字母拼拼乐 ---------- */
+      const VOWELS = new Set(['a', 'e', 'i', 'o', 'u']);
+      let enSpellState = { unit: null, queue: [], idx: 0, okCount: 0, slots: [], bank: [], hintCount: 0 };
+
+      function startEnSpell(unit) {
+        const pool = shuffleArr(unit.words.filter(w => /^[a-zA-Z]+$/.test(w.en)));
+        if (pool.length === 0) {
+          showToast('当前单元没有可拼写的纯字母单词哦');
+          return;
+        }
+        enSpellState = { unit, queue: pool.slice(0, Math.min(5, pool.length)), idx: 0, okCount: 0, slots: [], bank: [], hintCount: 0 };
+        document.getElementById('enSpellTitle').textContent = `🧩 ${unit.title}`;
+        document.getElementById('overlayEnSpell').classList.add('open');
+        loadEnSpellQ();
+      }
+
+      function loadEnSpellQ() {
+        const st = enSpellState;
+        const curr = st.queue[st.idx];
+        const letters = curr.en.toLowerCase().split('');
+        st.slots = letters.map(() => null);
+        // 加入 2 个轻干扰字母
+        const extras = shuffleArr('aeiourstlncmp'.split('').filter(c => !letters.includes(c))).slice(0, 2);
+        st.bank = shuffleArr([...letters, ...extras]).map((ch, i) => ({ id: i, ch, used: false }));
+        st.hintCount = 0;
+
+        document.getElementById('enSpellCount').textContent = `${st.idx + 1}/${st.queue.length}`;
+        document.getElementById('enSpellProg').style.width = `${(st.idx / st.queue.length) * 100}%`;
+        document.getElementById('enSpellEmo').textContent = curr.emoji;
+        document.getElementById('enSpellCn').textContent = curr.cn;
+        document.getElementById('enSpellPhonics').textContent = `共 ${letters.length} 个字母 · 听音拼出它`;
+        renderEnSpellBoard();
+        setTimeout(() => speakEnglish(curr.en), 220);
+      }
+
+      function renderEnSpellBoard(markCorrect = false) {
+        const st = enSpellState;
+        const target = st.queue[st.idx].en.toLowerCase().split('');
+        const slotsEl = document.getElementById('enSpellSlots');
+        slotsEl.innerHTML = target.map((ch, i) => {
+          const placed = st.slots[i];
+          const cls = `spell-slot ${VOWELS.has(ch) ? 'vowel' : ''} ${placed ? 'filled' : ''} ${markCorrect ? 'correct' : ''}`;
+          return `<button class="${cls}" data-slot="${i}" type="button">${placed ? placed.ch : ''}</button>`;
+        }).join('');
+        slotsEl.querySelectorAll('[data-slot]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.slot);
+            if (!st.slots[idx]) return;
+            playSfx('tap');
+            const bankItem = st.bank.find(b => b.id === st.slots[idx].id);
+            if (bankItem) bankItem.used = false;
+            st.slots[idx] = null;
+            renderEnSpellBoard();
+          });
+        });
+
+        const bankEl = document.getElementById('enSpellBank');
+        bankEl.innerHTML = st.bank.map(b => `<button class="letter-tile ${VOWELS.has(b.ch) ? 'vowel' : ''} ${b.used ? 'used' : ''}" data-bid="${b.id}" type="button">${b.ch}</button>`).join('');
+        bankEl.querySelectorAll('[data-bid]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.bid);
+            const item = st.bank.find(b => b.id === id);
+            if (!item || item.used) return;
+            const emptyIdx = st.slots.indexOf(null);
+            if (emptyIdx === -1) return;
+            playSfx('tap');
+            item.used = true;
+            st.slots[emptyIdx] = { id: item.id, ch: item.ch };
+            renderEnSpellBoard();
+          });
+        });
+      }
+
+      /* ---------- 玩法 C：萌宠小剧场 ---------- */
+      let enChatState = { unit: null, idx: 0, okCount: 0, showCn: true, locked: false };
+
+      function startEnChat(unit) {
+        if (!unit.dialogues || unit.dialogues.length === 0) {
+          showToast('这个单元暂无小剧场对话');
+          return;
+        }
+        enChatState = { unit, idx: 0, okCount: 0, showCn: state.english.showCn !== false, locked: false };
+        document.getElementById('enChatTitle').textContent = `💬 ${unit.title}`;
+        document.getElementById('enChatPet').innerHTML = renderPetSVG(state.pet.type, state.equipped.head, state.equipped.acc);
+        document.getElementById('btnEnChatCnToggle').style.background = enChatState.showCn ? 'var(--sky-soft)' : 'var(--surface)';
+        document.getElementById('overlayEnChat').classList.add('open');
+        renderEnChatRound();
+      }
+
+      function renderEnChatRound() {
+        const st = enChatState;
+        const d = st.unit.dialogues[st.idx];
+        st.locked = false;
+        document.getElementById('enChatProg').style.width = `${(st.idx / st.unit.dialogues.length) * 100}%`;
+        document.getElementById('enChatHeadTxt').textContent = `第 ${st.idx + 1}/${st.unit.dialogues.length} 幕 · 挑一句英文回答`;
+
+        const theater = document.getElementById('enChatTheater');
+        theater.innerHTML = `<div class="chat-msg pet">🐾 ${escapeHtml(d.pet)}${st.showCn ? `<span class="c-cn">${escapeHtml(d.petCn)}</span>` : ''}</div>`;
+
+        const opts = shuffleArr(d.options);
+        const optEl = document.getElementById('enChatOptions');
+        optEl.innerHTML = opts.map((o, i) => `<div class="chat-opt-row">
+          <button class="chat-opt-btn" data-copt="${i}" type="button">
+            <strong>${escapeHtml(o.en)}</strong>
+            ${st.showCn ? `<span>${escapeHtml(o.cn)}</span>` : ''}
+          </button>
+          <button class="icon-btn" data-cspeak="${i}" type="button" style="height:auto;width:44px;border-radius:16px;">🔊</button>
+        </div>`).join('');
+
+        optEl.querySelectorAll('[data-cspeak]').forEach(btn => {
+          btn.addEventListener('click', () => speakEnglish(opts[Number(btn.dataset.cspeak)].en));
+        });
+        optEl.querySelectorAll('[data-copt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (st.locked) return;
+            const o = opts[Number(btn.dataset.copt)];
+            if (o.ok) {
+              st.locked = true;
+              st.okCount += 1;
+              btn.classList.add('correct');
+              playSfx('ok');
+              speakEnglish(o.en);
+              theater.insertAdjacentHTML('beforeend', `<div class="chat-msg me">${escapeHtml(o.en)}${st.showCn ? `<span class="c-cn">${escapeHtml(o.cn)}</span>` : ''}</div>`);
+              setTimeout(() => {
+                if (st.idx + 1 < st.unit.dialogues.length) {
+                  st.idx += 1;
+                  renderEnChatRound();
+                } else {
+                  finishEnglishSession({
+                    unitId: st.unit.id, title: st.unit.title, modeName: '萌宠小剧场',
+                    stars: 3, correctCount: st.okCount, totalCount: st.unit.dialogues.length,
+                    learnedList: st.unit.dialogues.map(x => x.options.find(z => z.ok).en),
+                    tipText: '点右上角「中」可以隐藏中文翻译，挑战纯英文听读哦！'
+                  });
+                }
+              }, 1150);
+            } else {
+              btn.classList.add('wrong');
+              playSfx('wrong');
+              showToast('这句不太搭哦，再挑一句试试吧～');
+            }
+          });
+        });
+
+        setTimeout(() => speakEnglish(d.pet), 220);
+      }
+
+      /* ---------- 玩法 D：大声跟读秀 ---------- */
+      let enSpeakState = { unit: null, queue: [], idx: 0, reading: false };
+
+      function startEnSpeak(unit) {
+        const pool = shuffleArr(unit.words);
+        enSpeakState = { unit, queue: pool.slice(0, Math.min(5, pool.length)), idx: 0, reading: false };
+        document.getElementById('enSpeakTitle').textContent = `🎤 ${unit.title}`;
+        document.getElementById('overlayEnSpeak').classList.add('open');
+        renderEnSpeakCard();
+      }
+
+      function renderEnSpeakCard() {
+        const st = enSpeakState;
+        const curr = st.queue[st.idx];
+        st.reading = false;
+        document.getElementById('enSpeakCount').textContent = `${st.idx + 1}/${st.queue.length}`;
+        document.getElementById('enSpeakProg').style.width = `${(st.idx / st.queue.length) * 100}%`;
+        document.getElementById('enSpeakEmo').textContent = curr.emoji;
+        document.getElementById('enSpeakWord').textContent = curr.en;
+        document.getElementById('enSpeakPh').textContent = curr.phonics || curr.en;
+        document.getElementById('enSpeakCn').textContent = curr.cn;
+        document.getElementById('enSpeakEx').textContent = curr.example || `I like ${curr.en}!`;
+        document.getElementById('enSpeakWave').classList.remove('active');
+        document.getElementById('enSpeakCheer').classList.remove('show');
+        document.getElementById('btnEnSpeakMic').style.display = 'inline-flex';
+        document.getElementById('btnEnSpeakMic').disabled = false;
+        document.getElementById('btnEnSpeakMic').textContent = '🎤 我来大声读！';
+        document.getElementById('btnEnSpeakNext').style.display = 'none';
+        setTimeout(() => speakEnglish(curr.en), 220);
+      }
+
+      function completeEnSpeakWord(heardMsg) {
+        const st = enSpeakState;
+        const curr = st.queue[st.idx];
+        st.reading = false;
+        document.getElementById('enSpeakWave').classList.remove('active');
+        markWordMastered(curr.en);
+        playSfx('ok');
+        const cheer = document.getElementById('enSpeakCheer');
+        cheer.textContent = heardMsg || `太勇敢啦！${state.pet.name}给你一个大大的拥抱和星星！`;
+        cheer.classList.add('show');
+        document.getElementById('btnEnSpeakMic').style.display = 'none';
+        const nextBtn = document.getElementById('btnEnSpeakNext');
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.textContent = st.idx + 1 < st.queue.length ? '下一个 ›' : '完成跟读秀 ✨';
+      }
+
+      function triggerEnSpeakRead() {
+        const st = enSpeakState;
+        if (st.reading) return;
+        st.reading = true;
+        const curr = st.queue[st.idx];
+        const micBtn = document.getElementById('btnEnSpeakMic');
+        micBtn.disabled = true;
+        micBtn.textContent = '正在听你大声读…';
+        document.getElementById('enSpeakWave').classList.add('active');
+
+        const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (Rec) {
+          let done = false;
+          const finish = (msg) => {
+            if (done) return;
+            done = true;
+            completeEnSpeakWord(msg);
+          };
+          const timer = setTimeout(() => finish(`读得真响亮！已点亮「${curr.en}」⭐`), 3200);
+          try {
+            const rec = new Rec();
+            rec.lang = 'en-US';
+            rec.interimResults = false;
+            rec.maxAlternatives = 3;
+            rec.onresult = (ev) => {
+              clearTimeout(timer);
+              const heard = [...ev.results[0]].map(r => r.transcript.toLowerCase()).join(' ');
+              if (heard.includes(curr.en.toLowerCase())) {
+                finish(`哇！听得超清楚：“${curr.en}”，发音真棒！`);
+              } else {
+                finish(`敢开口就满分！跟着小宠物再念一遍 “${curr.en}” 更流利～`);
+              }
+            };
+            rec.onerror = () => {};
+            rec.start();
+            return;
+          } catch {
+            clearTimeout(timer);
+          }
+        }
+        // 3 秒鼓励跟读动画（无语音识别权限时温柔兜底，绝不打击信心）
+        setTimeout(() => completeEnSpeakWord(`真棒！${state.pet.name}听见你大声读出「${curr.en}」啦！`), 2600);
+      }
+
       function switchTab(tabId) {
         document.querySelectorAll('.tab-page').forEach(p => p.classList.toggle('active', p.id === tabId));
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
         if (tabId === 'pageHome') renderHome();
         if (tabId === 'pageLevels') renderLevels();
+        if (tabId === 'pageEnglish') renderEnglishPage();
         if (tabId === 'pageDiary') renderDiary();
       }
 
@@ -3832,6 +5497,212 @@
 
         document.getElementById('btnQuickSentence').addEventListener('click', () => openSentenceGame('s1'));
         document.getElementById('btnQuickStory').addEventListener('click', () => openStoryGame(getAllStoryLevels()[0].id));
+        document.getElementById('btnQuickEnglish').addEventListener('click', () => switchTab('pageEnglish'));
+
+        // 英语魔法岛事件
+        document.getElementById('btnToggleEnVoice').addEventListener('click', () => {
+          state.english.voiceMode = state.english.voiceMode === 'offline' ? 'auto' : 'offline';
+          saveState();
+          renderEnglishPage();
+          showToast(state.english.voiceMode === 'offline' ? '已切换为纯离线系统朗读' : '已切换为智能真人美音（离线自动降级）');
+          speakEnglish('Hello! Let us learn English together.');
+        });
+        document.getElementById('enSegUnits').addEventListener('click', () => { currentEnTab = 'units'; renderEnglishPage(); });
+        document.getElementById('enSegDex').addEventListener('click', () => { currentEnTab = 'dex'; renderEnglishPage(); });
+        document.getElementById('enSegMonster').addEventListener('click', () => { currentEnTab = 'monster'; renderEnglishPage(); });
+
+        document.getElementById('btnCloseEnMode').addEventListener('click', () => document.getElementById('enModeMask').classList.remove('open'));
+        document.getElementById('enModeMask').addEventListener('click', e => {
+          if (e.target.id === 'enModeMask') e.currentTarget.classList.remove('open');
+        });
+        document.getElementById('btnModeListen').addEventListener('click', () => {
+          document.getElementById('enModeMask').classList.remove('open');
+          if (activeEnUnit) startEnListen(activeEnUnit, false);
+        });
+        document.getElementById('btnModeSpell').addEventListener('click', () => {
+          document.getElementById('enModeMask').classList.remove('open');
+          if (activeEnUnit) startEnSpell(activeEnUnit);
+        });
+        document.getElementById('btnModeChat').addEventListener('click', () => {
+          document.getElementById('enModeMask').classList.remove('open');
+          if (activeEnUnit) startEnChat(activeEnUnit);
+        });
+        document.getElementById('btnModeSpeak').addEventListener('click', () => {
+          document.getElementById('enModeMask').classList.remove('open');
+          if (activeEnUnit) startEnSpeak(activeEnUnit);
+        });
+
+        // 听音喂零食
+        document.getElementById('btnCloseEnListen').addEventListener('click', () => {
+          document.getElementById('overlayEnListen').classList.remove('open');
+          renderEnglishPage();
+        });
+        document.getElementById('btnEnListenPlay').addEventListener('click', () => {
+          const w = enListenState.queue[enListenState.idx];
+          if (w) speakEnglish(w.en);
+        });
+        document.getElementById('btnEnListenSlow').addEventListener('click', () => {
+          const w = enListenState.queue[enListenState.idx];
+          if (w) speakEnglish(w.en, { slow: true });
+        });
+
+        // 魔法拼拼乐
+        document.getElementById('btnCloseEnSpell').addEventListener('click', () => {
+          document.getElementById('overlayEnSpell').classList.remove('open');
+          renderEnglishPage();
+        });
+        document.getElementById('btnEnSpellPlay').addEventListener('click', () => {
+          const w = enSpellState.queue[enSpellState.idx];
+          if (w) speakEnglish(w.en);
+        });
+        document.getElementById('btnEnSpellSlow').addEventListener('click', () => {
+          const w = enSpellState.queue[enSpellState.idx];
+          if (w) speakEnglish(w.en, { slow: true });
+        });
+        document.getElementById('btnEnSpellClear').addEventListener('click', () => {
+          enSpellState.bank.forEach(b => b.used = false);
+          enSpellState.slots = enSpellState.slots.map(() => null);
+          renderEnSpellBoard();
+        });
+        document.getElementById('btnEnSpellHint').addEventListener('click', () => {
+          const st = enSpellState;
+          const target = st.queue[st.idx].en.toLowerCase().split('');
+          const pos = target.findIndex((ch, i) => !st.slots[i] || st.slots[i].ch !== ch);
+          if (pos === -1) return;
+          const needCh = target[pos];
+          if (st.slots[pos]) {
+            const old = st.bank.find(b => b.id === st.slots[pos].id);
+            if (old) old.used = false;
+            st.slots[pos] = null;
+          }
+          const avail = st.bank.find(b => !b.used && b.ch === needCh);
+          if (avail) {
+            avail.used = true;
+            st.slots[pos] = { id: avail.id, ch: avail.ch };
+            st.hintCount += 1;
+            playSfx('tap');
+            renderEnSpellBoard();
+            showToast(`小宠物提示：第 ${pos + 1} 个字母是「${needCh}」`);
+          }
+        });
+        document.getElementById('btnEnSpellCheck').addEventListener('click', () => {
+          const st = enSpellState;
+          const curr = st.queue[st.idx];
+          const attempt = st.slots.map(s => s ? s.ch : '').join('');
+          if (attempt.length < curr.en.length) {
+            showToast('还有空格子没填满哦～');
+            return;
+          }
+          if (attempt === curr.en.toLowerCase()) {
+            st.okCount += 1;
+            playSfx('ok');
+            recordWordCorrect(curr.en, false);
+            document.getElementById('enSpellPhonics').textContent = `✨ ${curr.phonics || curr.en}`;
+            renderEnSpellBoard(true);
+            speakEnglish(curr.en);
+            setTimeout(() => {
+              if (st.idx + 1 < st.queue.length) {
+                st.idx += 1;
+                loadEnSpellQ();
+              } else {
+                const stars = st.hintCount <= 1 ? 3 : 2;
+                finishEnglishSession({
+                  unitId: st.unit.id, title: st.unit.title, modeName: '魔法拼拼乐',
+                  stars, correctCount: st.okCount, totalCount: st.queue.length,
+                  learnedList: st.queue.map(w => w.en),
+                  tipText: '记住粉色元音格的规律，拼长单词也会越来越顺手！'
+                });
+              }
+            }, 800);
+          } else {
+            playSfx('wrong');
+            recordWordWrong(curr.en);
+            showToast('有一点小差错，点错误格子退回或点「提示字母」吧！');
+          }
+        });
+
+        // 萌宠小剧场
+        document.getElementById('btnCloseEnChat').addEventListener('click', () => {
+          document.getElementById('overlayEnChat').classList.remove('open');
+          renderEnglishPage();
+        });
+        document.getElementById('btnEnChatReplay').addEventListener('click', () => {
+          const d = enChatState.unit && enChatState.unit.dialogues[enChatState.idx];
+          if (d) speakEnglish(d.pet);
+        });
+        document.getElementById('btnEnChatCnToggle').addEventListener('click', () => {
+          enChatState.showCn = !enChatState.showCn;
+          state.english.showCn = enChatState.showCn;
+          saveState();
+          document.getElementById('btnEnChatCnToggle').style.background = enChatState.showCn ? 'var(--sky-soft)' : 'var(--surface)';
+          renderEnChatRound();
+        });
+
+        // 大声跟读秀
+        document.getElementById('btnCloseEnSpeak').addEventListener('click', () => {
+          document.getElementById('overlayEnSpeak').classList.remove('open');
+          renderEnglishPage();
+        });
+        document.getElementById('btnEnSpeakModel').addEventListener('click', () => {
+          const w = enSpeakState.queue[enSpeakState.idx];
+          if (w) speakEnglish(w.en);
+        });
+        document.getElementById('btnEnSpeakSlow').addEventListener('click', () => {
+          const w = enSpeakState.queue[enSpeakState.idx];
+          if (w) speakEnglish(w.en, { slow: true });
+        });
+        document.getElementById('btnEnSpeakMic').addEventListener('click', triggerEnSpeakRead);
+        document.getElementById('btnEnSpeakNext').addEventListener('click', () => {
+          const st = enSpeakState;
+          if (st.idx + 1 < st.queue.length) {
+            st.idx += 1;
+            renderEnSpeakCard();
+          } else {
+            finishEnglishSession({
+              unitId: st.unit.id, title: st.unit.title, modeName: '大声跟读秀',
+              stars: 3, correctCount: st.queue.length, totalCount: st.queue.length,
+              learnedList: st.queue.map(w => w.en),
+              tipText: '每次大声读出来，嘴巴和耳朵都会帮你记牢单词哦！'
+            });
+          }
+        });
+
+        // 单词图鉴详情弹窗
+        document.getElementById('btnDexPlay').addEventListener('click', () => speakEnglish(document.getElementById('enDexMask').dataset.currWord));
+        document.getElementById('btnDexSlow').addEventListener('click', () => speakEnglish(document.getElementById('enDexMask').dataset.currWord, { slow: true }));
+        document.getElementById('btnDexClose').addEventListener('click', () => document.getElementById('enDexMask').classList.remove('open'));
+        document.getElementById('enDexMask').addEventListener('click', e => {
+          if (e.target.id === 'enDexMask') e.currentTarget.classList.remove('open');
+        });
+
+        // 家长控制台：导入/清空本周英语听写词单
+        document.getElementById('btnSaveEnCustom').addEventListener('click', () => {
+          const raw = document.getElementById('enCustomInput').value.trim();
+          const rows = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean).slice(0, 20);
+          const parsed = [];
+          rows.forEach(line => {
+            const m = line.match(/^([a-zA-Z]+)\s+(.+)$/);
+            if (m) {
+              const en = m[1].toLowerCase();
+              parsed.push({ en, phonics: en.split('').join('-'), cn: m[2].trim(), emoji: '⭐', example: `I can spell "${en}"!` });
+            }
+          });
+          if (parsed.length === 0) {
+            showToast('请按「英文 中文」格式输入，如：pencil 铅笔');
+            return;
+          }
+          state.english.customWords = parsed;
+          saveState();
+          renderEnglishPage();
+          showToast(`已生成「本周学校听写」关，共 ${parsed.length} 个单词！`);
+        });
+        document.getElementById('btnClearEnCustom').addEventListener('click', () => {
+          state.english.customWords = [];
+          document.getElementById('enCustomInput').value = '';
+          saveState();
+          renderEnglishPage();
+          showToast('已清空自定义听写词单');
+        });
 
         // 换装抽屉
         document.getElementById('btnOpenShop').addEventListener('click', () => {
@@ -3988,6 +5859,7 @@
           document.getElementById('aiEndpoint').value = state.aiConfig.endpoint || '';
           document.getElementById('aiModel').value = state.aiConfig.model || '';
           document.getElementById('aiKey').value = state.aiConfig.apiKey || '';
+          document.getElementById('enCustomInput').value = (state.english.customWords || []).map(w => `${w.en} ${w.cn}`).join('\n');
           document.getElementById('overlayParent').classList.add('open');
         });
         document.getElementById('btnCloseParent').addEventListener('click', () => document.getElementById('overlayParent').classList.remove('open'));
@@ -4061,6 +5933,7 @@
           document.getElementById('overlayParent').classList.remove('open');
           renderHome();
           renderLevels();
+          renderEnglishPage();
           renderDiary();
           openAdoptModal(true);
         });
